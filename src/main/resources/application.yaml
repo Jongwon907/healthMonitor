@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: healthMonitor
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/healthMonitor?useSSL=false&useUnicode=true&serverTimezone=Asia/Seoul
+    username: "${DB_USERNAME}"
+    password: "${DB_PASSWORD}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    show-sql: true
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 683690829556-hbm61efsf3a5ko9avah3pljr4buh5bur.apps.googleusercontent.com
+            client-secret: "${GOOGLE_SECRET}"
+            scope:
+              - profile
+              - email
+          kakao:
+            client-id: 5be6c18f8b2e01fe5fdcf0452aa849fe
+            client-secret: "${KAKAO_SECRET}"
+            client-authentication-method: client_secret_post
+            authorization-grant-type: authorization_code
+            #            로그인 후 사용자가 리다이렉트 될 URI
+            redirect-uri: "http://localhost:8080/login/oauth2/code/kakao"
+            #            client-name: Kakao
+            provider: kakao
+        provider:
+          kakao:
+            #              사용자 인증을 위한 URI
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            #              액세스 토큰을 발급받기 위한 URI
+            token-uri: https://kauth.kakao.com/oauth/token
+            #              인증된 사용자의 정보를 가져오기 위한 URI
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            #              사용자 정보 응답에서 사용자 식별자로 사용할 속성을 지정
+            user-name-attribute: id
+  profiles:
+    include: oauth
+
+server:
+  port: 8080
